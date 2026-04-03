@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Retailer Onboarding Requirements — Per Channel</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #111;
+    color: #e0e0e0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    padding: 36px 28px;
+  }
+  h1 { font-size: 20px; font-weight: 600; color: #fff; margin-bottom: 4px; }
+  .sub { font-size: 12px; color: #555; margin-bottom: 28px; }
+
+  /* Channel blocks */
+  .channel-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 16px;
+  }
+
+  .card {
+    background: #181818;
+    border: 1px solid #282828;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    border-bottom: 1px solid #232323;
+    background: #1e1e1e;
+  }
+  .ch-logo {
+    width: 30px; height: 30px; border-radius: 7px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .card-header-text { flex: 1; }
+  .ch-name { font-size: 14px; font-weight: 700; color: #fff; }
+  .ch-sub  { font-size: 11px; color: #555; margin-top: 1px; }
+
+  /* Requirement rows */
+  .req-list { list-style: none; }
+  .req-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 18px;
+    border-bottom: 1px solid #1e1e1e;
+    font-size: 12.5px;
+  }
+  .req-item:last-child { border-bottom: none; }
+  .req-item:hover { background: #1c1c1c; }
+
+  .tag {
+    flex-shrink: 0;
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 20px;
+    margin-top: 1px;
+    text-transform: uppercase;
+    letter-spacing: .4px;
+    white-space: nowrap;
+  }
+  .tag-auth    { background: rgba(10,132,255,.15); color: #0a84ff; }
+  .tag-id      { background: rgba(52,199,89,.12);  color: #34c759; }
+  .tag-asset   { background: rgba(255,159,10,.13); color: #ff9f0a; }
+  .tag-measure { background: rgba(191,90,242,.15); color: #bf5af2; }
+  .tag-optional{ background: #242424; color: #666; }
+
+  .req-text { color: #ccc; line-height: 1.4; }
+  .req-text span { color: #888; font-size: 11px; display: block; margin-top: 1px; }
+
+  /* Legend */
+  .legend {
+    display: flex; gap: 16px; margin-top: 20px;
+    font-size: 11px; flex-wrap: wrap; align-items: center;
+  }
+  .legend-item { display: flex; align-items: center; gap: 6px; }
+
+  /* Ready checklist */
+  .ready-section {
+    margin-top: 28px;
+    background: #181818;
+    border: 1px solid #282828;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .ready-header {
+    padding: 14px 18px;
+    background: #1e1e1e;
+    border-bottom: 1px solid #232323;
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .ready-header span { color: #555; font-weight: 400; font-size: 12px; margin-left: 8px; }
+  .ready-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 0;
+  }
+  .ready-item {
+    padding: 12px 18px;
+    border-right: 1px solid #1e1e1e;
+    border-bottom: 1px solid #1e1e1e;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #bbb;
+  }
+  .ready-item:hover { background: #1c1c1c; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+  .dot-green  { background: #34c759; }
+  .dot-yellow { background: #ff9f0a; }
+  .dot-blue   { background: #0a84ff; }
+  .dot-purple { background: #bf5af2; }
+</style>
+</head>
+<body>
+
+<h1>Retailer Onboarding Requirements</h1>
+<p class="sub">OSMOS Offsite Ads · What we need from the retailer per DSP channel to be "Offsite Ready"</p>
+
+<div class="channel-grid">
+
+  <!-- META -->
+  <div class="card">
+    <div class="card-header">
+      <div class="ch-logo" style="background:#1877F2">
+        <svg width="14" height="14" viewBox="0 0 18 18" fill="none"><path d="M10.16 9.54h1.47l.28-1.82h-1.75V6.66c0-.5.24-.98.99-.98h.77V4.13s-.7-.12-1.37-.12c-1.4 0-2.31.85-2.31 2.38v1.33H6.68v1.82h1.56V14h1.92V9.54z" fill="white"></path></svg>
+      </div>
+      <div class="card-header-text">
+        <div class="ch-name">Meta</div>
+        <div class="ch-sub">Facebook &amp; Instagram · OAuth 2.0</div>
+      </div>
+    </div>
+    <ul class="req-list">
+      <li class="req-item"><span class="tag tag-auth">Auth</span><div class="req-text">OAuth login via Meta Business Manager<span>Permissions: ads_management, ads_read, business_management</span></div></li>
+      <li class="req-item"><span class="tag tag-id">ID</span><div class="req-text">Business Manager ID<span>Used to scope ad accounts and catalogs</span></div></li>
+      <li class="req-item"><span class="tag tag-id">ID</span><div class="req-text">Ad Account ID(s)<span>One or more accounts under the BM</span></div></li>
+      <li class="req-item"><span class="tag tag-asset">Asset</span><div class="req-text">Facebook Page + Instagram Profile<span>Selected as the ad sponsor / identity handle</span></div></li>
+      <li class="req-item"><span class="tag tag-measure">Pixel</span><div class="req-text">Meta Pixel ID<span>OSMOS can create one via API if not present</span></div></li>
+      <li class="req-item"><span class="tag tag-measure">CAPI</span><div class="req-text">Conversions API (CAPI) setup<span>Domain + base URL for server-side event matching</span></div></li>
+      <li class="req-item"><span class="tag tag-optional">Optional</span><div class="req-text">Product Catalog ID<span>Required for DPA / Collection Ads</span></div></li>
+      <li class="req-item"><span class="tag tag-optional">Optional</span><div class="req-text">Business Verification status<span>OSMOS alerts if Business is unverified in Meta settings</span></div></li>
+    </ul>
+  </div>
+
+  <!-- GOOGLE ADS -->
+  <div class="card">
+    <div class="card-header">
+      <div class="ch-logo" style="background:#fff; border:1px solid #ddd">
+        <svg width="14" height="14" viewBox="0 0 18 18" fill="none"><path d="M9.18 7.76v2.18h3.02c-.13.7-.78 2.05-3.02 2.05-1.82 0-3.3-1.5-3.3-3.35s1.48-3.35 3.3-3.35c1.03 0 1.73.44 2.12.82l1.45-1.4C11.75 3.47 10.57 3 9.18 3 6.3 3 4 5.24 4 8.12s2.3 5.12 5.18 5.12c2.99 0 4.97-2.1 4.97-5.06 0-.34-.04-.6-.08-.82H9.18z" fill="#4285F4"></path></svg>
+      </div>
+      <div class="card-header-text">
+        <div class="ch-name">Google Ads</div>
+        <div class="ch-sub">Search · Shopping · PMax · YouTube · OAuth 2.0</div>
+      </div>
+    </div>
+    <ul class="req-list">
+      <li class="req-item"><span class="tag tag-auth">Auth</span><div class="req-text">OAuth login via Google account<span>Permissions: Google Ads API access (read/write campaigns + audiences + reporting)</span></div></li>
+      <li class="req-item"><span class="tag tag-id">ID</span><div class="req-text">Customer ID (10-digit)<span>Format: xxx-xxx-xxxx. If MCC, select specific Client Account ID</span></div></li>
+      <li class="req-item"><span class="tag tag-id">ID</span><div class="req-text">Manager Account (MCC) ID<span>Optional — if retailer manages multiple child accounts</span></div></li>
+      <li class="req-item"><span class="tag tag-asset">Asset</span><div class="req-text">Google Merchant Center (GMC) account<span>Required for Shopping, PMax, and YouTube Product Feed ads</span></div></li>
+      <li class="req-item"><span class="tag tag-measure">Measure</span><div class="req-text">Conversion actions configured<span>At least one active conversion action for Enhanced Conversions. Mandatory for PMax</span></div></li>
+      <li class="req-item"><span class="tag tag-measure">Measure</span><div class="req-text">Website URL for Enhanced Conversions<span>Used for Google Tag / conversion tracking setup</span></div></li>
+      <li class="req-item"><span class="tag tag-optional">Optional</span><div class="req-text">PMax enabled flag<span>Retailer confirms prerequisites (GMC link + conversion actions) before enabling</span></div></li>
+    </ul>
+  </div>
+
+  <!-- TIKTOK -->
+  <div class="card">
+    <div class="card-header">
+      <div class="ch-logo" style="background:#010101; border:1px solid #333">
+        <svg width="12" height="12" viewBox="0 0 18 18" fill="none"><path d="M13 5.5c-.8-.5-1.3-1.3-1.4-2.2h-1.7v8c0 .9-.7 1.6-1.6 1.6s-1.6-.7-1.6-1.6.7-1.6 1.6-1.6c.16 0 .31.02.46.06V8c-.15-.02-.3-.03-.46-.03-1.8 0-3.3 1.5-3.3 3.3s1.5 3.3 3.3 3.3 3.3-1.5 3.3-3.3V7.7c.7.5 1.5.8 2.3.8V6.8c-.5 0-.9-.1-.9-.1" fill="white"></path></svg>
+      </div>
+      <div class="card-header-text">
+        <div class="ch-name">TikTok Ads</div>
+        <div class="ch-sub">In-Feed · DPA · Spark · Shopping · OAuth 2.0</div>
+      </div>
+    </div>
+    <ul class="req-list">
+      <li class="req-item"><span class="tag tag-auth">Auth</span><div class="req-text">OAuth via TikTok for Business<span>Permissions: manage Ads &amp; Assets</span></div></li>
+      <li class="req-item"><span class="tag tag-id">ID</span><div class="req-text">Business Center (BC) ID<span>Top-level account container</span></div></li>
+      <li class="req-item"><span class="tag tag-id">ID</span><div class="req-text">Advertiser Account ID(s)<span>One or more ad accounts under the BC</span></div></li>
+      <li class="req-item"><span class="tag tag-asset">Asset</span><div class="req-text">TikTok Brand Handle<span>Organic TikTok account — required for Spark Ads identity</span></div></li>
+      <li class="req-item"><span class="tag tag-measure">Pixel</span><div class="req-text">TikTok Pixel ID<span>For on-site conversion tracking</span></div></li>
+      <li class="req-item"><span class="tag tag-measure">CAPI</span><div class="req-text">Events API Access Token<span>Server-side conversion signal. Generated in TikTok Business Manager</span></div></li>
+      <li class="req-item"><span class="tag tag-optional">Optional</span><div class="req-text">Product Catalog<span>Required for DPA and Video Shopping Ads</span></div></li>
+    </ul>
+  </div>
+
+  <!-- SNAP -->
+  <div class="card">
+    <div class="card-header">
+      <div class="ch-logo" style="background:#FFFC00">
+        <svg width="12" height="12" viewBox="0 0 18 18" fill="none"><path d="M9 3c-1.7 0-2.9 1.3-2.9 2.9v.5c-.3.05-.6.1-.8.2-.2.1-.2.4 0 .5.4.2.8.3 1.1.3-.1.3-.4.9-1 1.4-.2.2-.1.5.2.6.1 0 .2.05.3.05.2.5.6.9 1.1.9.3.4.7.6 1 .6s.7-.2 1-.6c.5 0 .9-.4 1.1-.9.1 0 .2-.05.3-.05.3-.1.4-.4.2-.6-.6-.5-.9-1.1-1-1.4.3 0 .7-.1 1.1-.3.2-.1.2-.4 0-.5-.2-.1-.5-.15-.8-.2v-.5C11.9 4.3 10.7 3 9 3z" fill="#010101"></path></svg>
+      </div>
+      <div class="card-header-text">
+        <div class="ch-name">Snapchat</div>
+        <div class="ch-sub">Stories · Collection · DPA · Commercials · OAuth 2.0</div>
+      </div>
+    </div>
+    <ul class="req-list">
+      <li class="req-item"><span class="tag tag-auth">Auth</span><div class="req-text">OAuth via Snap Business Manager<span>Permissions: create/read campaigns + reporting</span></div></li>
+      <li class="req-item"><span class="tag tag-id">ID</span><div class="req-text">Organization ID<span>Top-level Snap Business org</span></div></li>
+      <li class="req-item"><span class="tag tag-id">ID</span><div class="req-text">Ad Account ID(s)<span>Specific account(s) under the org</span></div></li>
+      <li class="req-item"><span class="tag tag-asset">Asset</span><div class="req-text">Public Profile<span>Retailer's Snap Public Profile — required for brand identity on all paid ads. OSMOS verifies "Profile Admin" permission</span></div></li>
+      <li class="req-item"><span class="tag tag-measure">Pixel</span><div class="req-text">Snap Pixel ID<span>For conversion tracking</span></div></li>
+      <li class="req-item"><span class="tag tag-measure">CAPI</span><div class="req-text">Long-Lived Access Token<span>Generated in Snap Business Manager. Used for Conversions API (static token, no frequent refresh)</span></div></li>
+      <li class="req-item"><span class="tag tag-optional">Optional</span><div class="req-text">Product Catalog (Snap schema)<span>Required for Collection Ads &amp; DPA. Must be mapped from Merchant Center using Snap's specialized feed schema</span></div></li>
+    </ul>
+  </div>
+
+  <!-- DV360 -->
+  <div class="card">
+    <div class="card-header">
+      <div class="ch-logo" style="background:#1a73e8">
+        <span style="color:#fff;font-size:8px;font-weight:900;font-family:Arial">DV</span>
+      </div>
+      <div class="card-header-text">
+        <div class="ch-name">DV360</div>
+        <div class="ch-sub">Display &amp; Video 360 · Service Account · Enterprise / Managed Service v1</div>
+      </div>
+    </div>
+    <ul class="req-list">
+      <li class="req-item"><span class="tag tag-auth">Auth</span><div class="req-text">Google OAuth with DV360 permissions<span>Must be authorized at the Partner level</span></div></li>
+      <li class="req-item"><span class="tag tag-auth">Manual</span><div class="req-text">OSMOS Service Account allowlisted in DV360 UI<span>Go
+ to DV360 → User Management → add OSMOS service account email as Admin 
+or Read/Write. Google must also allowlist DV360 API access</span></div></li>
+      <li class="req-item"><span class="tag tag-id">ID</span><div class="req-text">Partner ID<span>Top-level DV360 container for all advertisers</span></div></li>
+      <li class="req-item"><span class="tag tag-id">ID</span><div class="req-text">Advertiser ID(s)<span>Mapped per brand — each brand should have a dedicated Advertiser ID to prevent data leakage</span></div></li>
+      <li class="req-item"><span class="tag tag-measure">Measure</span><div class="req-text">Floodlight Configuration ID<span>Assigns a unique Floodlight Activity Group to track retailer purchase back to brand spend</span></div></li>
+      <li class="req-item"><span class="tag tag-asset">Asset</span><div class="req-text">Inventory source defaults<span>Open Auction vs. Deals — set during onboarding</span></div></li>
+      <li class="req-item"><span class="tag tag-optional">Optional</span><div class="req-text">Google Merchant Center (GMC) link<span>Required for Display product feed and YouTube catalogue ads</span></div></li>
+      <li class="req-item"><span class="tag tag-optional">Optional</span><div class="req-text">Creative Approval enabled at Partner level<span>Allows retailer to audit brand creatives before they serve on the Open Exchange</span></div></li>
+    </ul>
+  </div>
+
+</div><!-- /channel-grid -->
+
+<!-- OFFSITE READY CHECKLIST -->
+<div class="ready-section">
+  <div class="ready-header">"Offsite Ready" Definition <span>All 4 conditions must be green before a brand can spend</span></div>
+  <div class="ready-grid">
+    <div class="ready-item"><div class="dot dot-green"></div>Connectors Linked — OAuth / tokens stored for all activated DSPs, health check green</div>
+    <div class="ready-item"><div class="dot dot-yellow"></div>Identity Mapped — FB Page, Snap Public Profile, TikTok Handle authorized for brand use</div>
+    <div class="ready-item"><div class="dot dot-blue"></div>Governance Configured — spend caps, markup/margin rules, approval workflow saved</div>
+    <div class="ready-item"><div class="dot dot-purple"></div>Measurement Verified — Pixel / CAPI "Pulse" green · match rate &gt; 70% · at least 1P audience synced to ≥ 2 DSPs</div>
+  </div>
+</div>
+
+<!-- LEGEND -->
+<div class="legend">
+  <div class="legend-item"><span class="tag tag-auth">Auth</span> OAuth / credential step — done by retailer in OSMOS UI</div>
+  <div class="legend-item"><span class="tag tag-id">ID</span> Account / platform identifier to enter</div>
+  <div class="legend-item"><span class="tag tag-asset">Asset</span> Brand / identity asset to link</div>
+  <div class="legend-item"><span class="tag tag-measure">Pixel / CAPI</span> Measurement &amp; conversion tracking setup</div>
+  <div class="legend-item"><span class="tag tag-optional">Optional</span> Needed only for specific ad formats</div>
+</div>
+
+
+
+</body></html>
